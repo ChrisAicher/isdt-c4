@@ -1,6 +1,10 @@
-# isdttool
+# ISDT C4 research · isdttool fork
 
-**Maintenance status:** This repository is no longer actively maintained and has been archived. For an actively developed fork, see [pallemannen/isdttool](https://github.com/pallemannen/isdttool), also published on PyPI as [isdttool-pal](https://pypi.org/project/isdttool-pal/).
+This research fork of [Max Ried's isdttool](https://github.com/maxried/isdttool) focuses on the DNT Smart PRO and the original ISDT C4 platform. The upstream utility and its original documentation are retained below. New findings are scoped to the firmware versions and experimental evidence examined; compatibility with other models is not assumed.
+
+The full technical investigation report is currently under final review. No modified firmware is distributed here.
+
+**Upstream maintenance status:** The original project is no longer actively maintained; its README states that it has been archived. For an actively developed fork, see [pallemannen/isdttool](https://github.com/pallemannen/isdttool), also published on PyPI as [isdttool-pal](https://pypi.org/project/isdttool-pal/).
 
 ## Important Notes
 This software is not sponsored by ISDT, or anyone else. It was created by observing the protocol between the updater, then the charger, and fuzzing the charger, and observing its behavior. Chargers are dangerous tools. You should never use them unattended. Batteries can leak, catch fire, etc. This tool comes with no warranties whatsoever. If bad things happen, I'm not responsible.
@@ -94,3 +98,16 @@ Usage examples:
     Hardware version 1.2.0.0
     Boot loader version 1.0.0.1
     OS/App version 1.0.0.20
+
+## How it started
+
+This investigation began with two simple questions:
+
+1. Why does the fan sometimes become loud?
+2. Why does the charge display stay near 99% for so long?
+
+It escalated somewhat.
+
+![That escalated quickly](docs/meme/that-escalated-quickly.png)
+
+Many thanks to Max Ried for the original project and for making his findings available to others.
