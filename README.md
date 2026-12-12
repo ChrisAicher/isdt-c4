@@ -2,7 +2,7 @@
 
 This research fork of [Max Ried's isdttool](https://github.com/maxried/isdttool) focuses on the DNT Smart PRO and the original ISDT C4 platform. The upstream utility and its original documentation are retained below. New findings are scoped to the firmware versions and experimental evidence examined; compatibility with other models is not assumed.
 
-The full technical investigation report is currently under final review. No modified firmware is distributed here.
+The [43-page technical investigation report](research/technical-report.pdf) and [reproducibility materials](research/README.md) are available. No modified firmware is distributed here.
 
 **Upstream maintenance status:** The original project is no longer actively maintained; its README states that it has been archived. For an actively developed fork, see [pallemannen/isdttool](https://github.com/pallemannen/isdttool), also published on PyPI as [isdttool-pal](https://pypi.org/project/isdttool-pal/).
 
