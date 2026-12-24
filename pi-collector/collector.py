@@ -154,7 +154,7 @@ def query_once(
             raise TimeoutError("No complete USB response")
         payload_hex = bytes(payload).hex()
         parsed = parse_packet(payload, charger.model)
-    except (OSError, TimeoutError, TypeError, ValueError, IndexError) as exc:
+    except Exception as exc:
         response_ns = time.monotonic_ns()
         response_time = utc_now()
         error = "{}: {}".format(type(exc).__name__, exc)

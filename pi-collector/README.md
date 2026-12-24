@@ -6,7 +6,7 @@ This headless collector uses the existing `isdttool` HID implementation. It send
 
 Each database row has a persistent ID, session ID, query type, UTC request and response times, monotonic timestamps, round-trip time, requested channel, unescaped response payload in hex, the existing parser's decoded fields, and any timeout or parse error.
 
-The stock firmware response does not carry an ADC sample timestamp. The Pi timestamps the USB transaction, so the log preserves host request timing and errors but cannot prove that every firmware-side ADC update was returned. Existing captures show about 9–12 ms response latency for an individual query; that suggests a much denser single-channel stream than the Android four-channel sweep, but it is not a guaranteed sample rate. The previously reported interruption was about 65 ms, so the first capture should focus on one active channel. Sampling all four channels spreads requests across them.
+Treat stock-firmware polling as a baseline, not a decisive measurement. The response has no ADC sample timestamp, so a Pi request timestamp cannot distinguish a fresh conversion from a cached report. Existing captures show about 9–12 ms response latency per query, which could return several replies during the reported ~65 ms interruption; it still cannot prove every internal ADC update was observed. A missing dip in the polled reports therefore does not rule out an interruption. Start with one active channel; polling all four spreads the requests across channels.
 
 ## Install on the Pi
 
@@ -47,4 +47,4 @@ Clients send `Authorization: Bearer <token>`. The token is never returned by the
 
 ## Scope
 
-The Pi is the charger's sole USB host while collecting. The Android app reads batches from the Pi over the network; it cannot simultaneously claim the charger's USB interface. This collector does not alter firmware, calibration, settings, or charging state. If high-rate DE replies still fail to show the short interruption, add an experimental firmware-side ring buffer and batch-read command in a separate firmware copy; the Pi API already provides durable batch IDs for Android.
+The Pi is the charger's sole USB host while collecting. The Android app reads batches from the Pi over the network; it cannot simultaneously claim the charger's USB interface. This collector does not alter firmware, calibration, settings, or charging state. A timestamped firmware-side ring buffer and batch-read command in a separate experimental firmware copy is the next step for decisive timing, whether or not DE polling appears to show the interruption. The Pi API already provides durable batch IDs for Android to drain that buffer without losing data after network interruptions.
